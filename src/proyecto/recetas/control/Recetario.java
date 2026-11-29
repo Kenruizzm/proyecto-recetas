@@ -10,6 +10,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Comparator;
 
 import proyecto.recetas.logica.Dificultad;
 import proyecto.recetas.logica.Etiqueta;
@@ -86,8 +87,10 @@ public class Recetario {
     // ingredientes
 
     public List<Ingrediente> verListaIngredientes() {
-        return Collections.unmodifiableList(ingredientes);
-    }
+    List<Ingrediente> copia = new ArrayList<>(ingredientes);
+    copia.sort(Comparator.comparing(i -> i.getNombre().toLowerCase()));
+    return copia;
+}
 
     public Ingrediente buscarIngrediente(String nombre) {
         if (nombre == null) return null;
@@ -155,7 +158,9 @@ public class Recetario {
     // utensilios
 
     public List<Utensilio> verListaUtensilios() {
-        return Collections.unmodifiableList(utensilios);
+        List<Utensilio> copia = new ArrayList<>(utensilios);
+        copia.sort(Comparator.comparing(u -> u.getNombre().toLowerCase()));
+        return copia;
     }
 
     public Utensilio buscarUtensilio(String nombre) {
@@ -224,7 +229,9 @@ public class Recetario {
     // recetas
 
     public List<Receta> verListaRecetas() {
-        return Collections.unmodifiableList(recetas);
+        List<Receta> copia = new ArrayList<>(recetas);
+        copia.sort(Comparator.comparing(r -> r.getNombre().toLowerCase()));
+        return copia;
     }
 
     public Receta verReceta(String nombre) {
@@ -284,8 +291,8 @@ public class Recetario {
             errores.add("La duración no puede ser negativa.");
         }
 
-        if (receta.getPorciones() <= 0) {
-            errores.add("La cantidad de porciones debe ser mayor que cero.");
+        if (receta.getPorciones() < 0) {
+            errores.add("La cantidad de porciones no puede ser negativa.");
         }
 
         if (receta.getDificultad() == null) {
@@ -294,6 +301,10 @@ public class Recetario {
 
         if (receta.getIngredientes().isEmpty()) {
             errores.add("La receta debe incluir al menos un ingrediente.");
+        }
+        
+        if (receta.getProcedimiento() == null || receta.getProcedimiento().trim().isEmpty()) {
+            errores.add("La receta debe tener un procedimiento.");
         }
 
         for (proyecto.recetas.logica.IngredienteReceta ingredienteReceta
@@ -375,15 +386,11 @@ public class Recetario {
     // consultas y filtros
 
     public List<Receta> queCocinar() {
-        List<Receta> resultado = new ArrayList<>();
-
-        for (Receta receta : recetas) {
-            if (receta.contarFaltantes() == 0) {
-                resultado.add(receta);
-            }
-        }
-
-        return resultado;
+    List<Receta> resultado = new ArrayList<>(recetas);
+    resultado.sort(Comparator.comparingInt(Receta::contarFaltantes)
+            .thenComparing(r -> r.getNombre().toLowerCase()));
+    return resultado;
+    
     }
 
     public List<Receta> filtrarPorDuracion(List<Receta> recetas, RangoDuracion rango) {
@@ -429,9 +436,10 @@ public class Recetario {
     }
 
     private void exigirRecetaRegistrada(Receta receta) throws Exception {
-        if (receta == null || !recetas.contains(receta)) {
-            throw new Exception("La receta no está registrada.");
+    if (receta == null) {
+        throw new Exception("La receta no puede ser nula.");
         }
+    
     }
 
     private static class Datos implements Serializable {
