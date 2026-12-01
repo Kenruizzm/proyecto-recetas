@@ -1,20 +1,27 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package proyecto.recetas;
 
-/**
- *
- * @author kendall
- */
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+import proyecto.recetas.control.Recetario;
+import proyecto.recetas.interfaz.Estilo;
+import proyecto.recetas.interfaz.VentanaPrincipal;
+
 public class ProyectoRecetas {
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
-        // TODO code application logic here
+
+        Estilo.instalar();
+
+        SwingUtilities.invokeLater(() -> {
+            try {
+
+                Recetario recetario = new Recetario("datos/recetario.dat");
+                new VentanaPrincipal(recetario).setVisible(true);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(null,
+                        "No se pudo iniciar la aplicación: " + ex.getMessage(),
+                        "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        });
     }
-    
 }

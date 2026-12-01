@@ -103,7 +103,6 @@ public class VentanaUtensilios extends JDialog {
         setSize(640, 460);
         setLocationRelativeTo(padre);
     }
-
     private void cargar(Utensilio seleccionar) {
         lista = recetario.verListaUtensilios();
         modelo.setRowCount(0);
@@ -115,7 +114,6 @@ public class VentanaUtensilios extends JDialog {
             tabla.setRowSelectionInterval(indice, indice);
         }
     }
-
     private Utensilio seleccionado() {
         int fila = tabla.getSelectedRow();
         if (fila < 0) {
@@ -125,7 +123,6 @@ public class VentanaUtensilios extends JDialog {
         }
         return lista.get(fila);
     }
-
     private void error(String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, "Error", JOptionPane.ERROR_MESSAGE);
     }
@@ -148,7 +145,6 @@ public class VentanaUtensilios extends JDialog {
             error("El utensilio ya se encuentra registrado.");
         }
     }
-
     private void editar() {
         Utensilio seleccionado = seleccionado();
         if (seleccionado == null) {
@@ -172,7 +168,6 @@ public class VentanaUtensilios extends JDialog {
             error("El nombre del utensilio ya está siendo utilizado.");
         }
     }
-
     private void eliminar() {
         Utensilio seleccionado = seleccionado();
         if (seleccionado == null) {
@@ -190,7 +185,6 @@ public class VentanaUtensilios extends JDialog {
         }
         cargar(null);
     }
-
     private void cambiarDisponibilidad() {
         Utensilio seleccionado = seleccionado();
         if (seleccionado == null) {
