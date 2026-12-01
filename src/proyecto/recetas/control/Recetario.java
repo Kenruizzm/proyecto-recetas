@@ -19,6 +19,8 @@ import proyecto.recetas.logica.Ingrediente;
 import proyecto.recetas.logica.Receta;
 import proyecto.recetas.logica.RangoDuracion;
 import proyecto.recetas.logica.Utensilio;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 
 public class Recetario {
@@ -391,19 +393,38 @@ public class Recetario {
     // fotos
 
     public void agregarFoto(Receta receta, String ruta) throws Exception {
-        exigirRecetaRegistrada(receta);
+    exigirRecetaRegistrada(receta);
 
-        if (ruta == null || ruta.trim().isEmpty()) {
-            throw new Exception("La ruta de la foto no puede estar vacía.");
-        }
-
-        receta.agregarFoto(new Foto(ruta.trim()));
+    if (ruta == null || ruta.trim().isEmpty()) {
+        throw new Exception("La ruta de la foto no puede estar vacía.");
     }
 
-    public void borrarFoto(Receta receta, Foto foto) throws Exception {
+    File origen = new File(ruta.trim());
+    if (!origen.exists()) {
+        throw new Exception("No se encontró el archivo de la foto.");
+    }
+
+    File carpeta = new File("fotos");
+    if (!carpeta.exists() && !carpeta.mkdirs()) {
+        throw new Exception("No se pudo crear la carpeta de fotos.");
+    }
+
+    File destino = new File(carpeta, System.currentTimeMillis() + "_" + origen.getName());
+    try {
+        Files.copy(origen.toPath(), destino.toPath(), StandardCopyOption.REPLACE_EXISTING);
+    } catch (IOException ex) {
+        throw new Exception("No se pudo copiar la foto.");
+    }
+
+    receta.agregarFoto(new Foto("fotos/" + destino.getName()));
+    
+}
+    
+     public void borrarFoto(Receta receta, Foto foto) throws Exception {
         exigirRecetaRegistrada(receta);
         receta.quitarFoto(foto);
     }
+
 
     // consultas y filtros
 
