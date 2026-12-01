@@ -39,6 +39,7 @@ package proyecto.recetas.interfaz;
     import proyecto.recetas.logica.IngredienteReceta;
     import proyecto.recetas.logica.Receta;
     import proyecto.recetas.logica.Utensilio;
+    import java.awt.GridLayout;
 
     public class VentanaFormularioReceta extends JDialog {
 
@@ -163,13 +164,19 @@ package proyecto.recetas.interfaz;
             btnNuevo.addActionListener(e -> nuevoIngrediente());
             btnQuitar.addActionListener(e -> quitarIngrediente());
 
-            JPanel arriba = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 6));
-            arriba.add(new JLabel("Ingrediente:"));
-            arriba.add(cmbIngrediente);
-            arriba.add(new JLabel("Cantidad:"));
-            arriba.add(txtCantidad);
-            arriba.add(btnAgregar);
-            arriba.add(btnNuevo);
+            JPanel fila1 = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 6));
+            fila1.add(new JLabel("Ingrediente:"));
+            fila1.add(cmbIngrediente);
+            fila1.add(btnNuevo);
+
+            JPanel fila2 = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 6));
+            fila2.add(new JLabel("Cantidad:"));
+            fila2.add(txtCantidad);
+            fila2.add(btnAgregar);
+
+            JPanel arriba = new JPanel(new GridLayout(2, 1));
+            arriba.add(fila1);
+            arriba.add(fila2);
 
             tablaIngredientes.setRowHeight(26);
             tablaIngredientes.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
