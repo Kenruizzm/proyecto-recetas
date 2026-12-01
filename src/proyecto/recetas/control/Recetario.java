@@ -87,10 +87,10 @@ public class Recetario {
     // ingredientes
 
     public List<Ingrediente> verListaIngredientes() {
-    List<Ingrediente> copia = new ArrayList<>(ingredientes);
-    copia.sort(Comparator.comparing(i -> i.getNombre().toLowerCase()));
-    return copia;
-}
+        List<Ingrediente> copia = new ArrayList<>(ingredientes);
+        copia.sort(Comparator.comparing(i -> i.getNombre().toLowerCase()));
+        return copia;
+    }
 
     public Ingrediente buscarIngrediente(String nombre) {
         if (nombre == null) return null;
@@ -110,6 +110,7 @@ public class Recetario {
         }
 
         ingredientes.add(new Ingrediente(nombre.trim()));
+        guardarDatos();
         return true;
     }
 
@@ -125,6 +126,7 @@ public class Recetario {
         }
 
         ingrediente.setNombre(nuevoNombre.trim());
+        guardarDatos();
         return true;
     }
 
@@ -132,12 +134,18 @@ public class Recetario {
         if (ingrediente == null || ingredienteEnUso(ingrediente)) {
             return false;
         }
-        return ingredientes.remove(ingrediente);
+
+        boolean eliminado = ingredientes.remove(ingrediente);
+        if (eliminado) {
+            guardarDatos();
+        }
+        return eliminado;
     }
 
     public void marcarIngredienteDisponible(Ingrediente ingrediente, boolean disponible) throws Exception {
         exigirIngredienteRegistrado(ingrediente);
         ingrediente.setDisponible(disponible);
+        guardarDatos();
     }
 
     private boolean ingredienteEnUso(Ingrediente ingrediente) {
@@ -181,6 +189,7 @@ public class Recetario {
         }
 
         utensilios.add(new Utensilio(nombre.trim()));
+        guardarDatos();
         return true;
     }
 
@@ -196,6 +205,7 @@ public class Recetario {
         }
 
         utensilio.setNombre(nuevoNombre.trim());
+        guardarDatos();
         return true;
     }
 
@@ -203,12 +213,18 @@ public class Recetario {
         if (utensilio == null || utensilioEnUso(utensilio)) {
             return false;
         }
-        return utensilios.remove(utensilio);
+
+        boolean eliminado = utensilios.remove(utensilio);
+        if (eliminado) {
+            guardarDatos();
+        }
+        return eliminado;
     }
 
     public void marcarUtensilioDisponible(Utensilio utensilio, boolean disponible) throws Exception {
         exigirUtensilioRegistrado(utensilio);
         utensilio.setDisponible(disponible);
+        guardarDatos();
     }
 
     private boolean utensilioEnUso(Utensilio utensilio) {
@@ -251,6 +267,7 @@ public class Recetario {
         }
 
         recetas.add(receta);
+        guardarDatos();
         return true;
     }
 
@@ -263,11 +280,14 @@ public class Recetario {
         }
 
         recetas.set(indice, modificada);
+        guardarDatos();
         return true;
     }
 
     public void borrarReceta(Receta receta) {
-        recetas.remove(receta);
+        if (recetas.remove(receta)) {
+            guardarDatos();
+        }
     }
 
     public List<String> validarReceta(Receta receta, Receta original) {
@@ -302,7 +322,7 @@ public class Recetario {
         if (receta.getIngredientes().isEmpty()) {
             errores.add("La receta debe incluir al menos un ingrediente.");
         }
-        
+
         if (receta.getProcedimiento() == null || receta.getProcedimiento().trim().isEmpty()) {
             errores.add("La receta debe tener un procedimiento.");
         }
@@ -327,6 +347,8 @@ public class Recetario {
     }
 
     // etiquetas
+    // Estos métodos trabajan sobre la receta que se está editando en el
+    // formulario; se guardan cuando se llama a agregarReceta o editarReceta.
 
     public void agregarEtiqueta(Receta receta, String nombre) throws Exception {
         exigirRecetaRegistrada(receta);
@@ -386,11 +408,10 @@ public class Recetario {
     // consultas y filtros
 
     public List<Receta> queCocinar() {
-    List<Receta> resultado = new ArrayList<>(recetas);
-    resultado.sort(Comparator.comparingInt(Receta::contarFaltantes)
-            .thenComparing(r -> r.getNombre().toLowerCase()));
-    return resultado;
-    
+        List<Receta> resultado = new ArrayList<>(recetas);
+        resultado.sort(Comparator.comparingInt(Receta::contarFaltantes)
+                .thenComparing(r -> r.getNombre().toLowerCase()));
+        return resultado;
     }
 
     public List<Receta> filtrarPorDuracion(List<Receta> recetas, RangoDuracion rango) {
@@ -435,11 +456,12 @@ public class Recetario {
         return resultado;
     }
 
+    // Solo verifica que la receta no sea nula: puede ser un borrador que aún
+    // no se ha agregado al recetario.
     private void exigirRecetaRegistrada(Receta receta) throws Exception {
-    if (receta == null) {
-        throw new Exception("La receta no puede ser nula.");
+        if (receta == null) {
+            throw new Exception("La receta no puede ser nula.");
         }
-    
     }
 
     private static class Datos implements Serializable {

@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Receta implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     private String nombre;
     private double duracionHoras;
@@ -140,7 +141,7 @@ public class Receta implements Serializable {
     }
 
     public void quitarEtiqueta(Etiqueta etiqueta) {
-        etiquetas.remove(etiqueta);
+        etiquetas.removeIf(e -> e.getNombre().equalsIgnoreCase(etiqueta.getNombre()));
     }
 
     public boolean tieneEtiqueta(String nombre) {
