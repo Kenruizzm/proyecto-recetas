@@ -32,7 +32,7 @@ public class Receta implements Serializable {
         this.fotos = new ArrayList<>();
     }
 
-    //gets y sets
+
 
     public String getNombre() {
         return nombre;
@@ -90,10 +90,10 @@ public class Receta implements Serializable {
         return fotos;
     }
 
-    //ingredientes
+
 
     public void agregarIngrediente(Ingrediente ingrediente, String cantidad) {
-        //si ya estaba en la receta, solo se actualiza la cantidad
+
         for (IngredienteReceta ir : ingredientes) {
             if (ir.getIngrediente() == ingrediente) {
                 ir.setCantidad(cantidad);

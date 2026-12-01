@@ -349,8 +349,7 @@ public class Recetario {
     }
 
     // etiquetas
-    // Estos métodos trabajan sobre la receta que se está editando en el
-    // formulario; se guardan cuando se llama a agregarReceta o editarReceta.
+
 
     public void agregarEtiqueta(Receta receta, String nombre) throws Exception {
         exigirRecetaRegistrada(receta);
@@ -477,8 +476,7 @@ public class Recetario {
         return resultado;
     }
 
-    // Solo verifica que la receta no sea nula: puede ser un borrador que aún
-    // no se ha agregado al recetario.
+
     private void exigirRecetaRegistrada(Receta receta) throws Exception {
         if (receta == null) {
             throw new Exception("La receta no puede ser nula.");

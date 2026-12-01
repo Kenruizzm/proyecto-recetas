@@ -41,7 +41,7 @@ public final class Estilo {
                 }
             }
         } catch (Exception ex) {
-            // Si Nimbus no está disponible se usa el aspecto por defecto
+
         }
     }
 
